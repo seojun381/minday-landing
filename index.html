@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#6B73FF">
+  <title>Minday — 목표 달성과 집중을 돕는 자기관리 앱</title>
+  <meta name="description" content="목표 설정부터 루틴, 뽀모도로, 동기부여까지 — 매일의 성장을 돕는 올인원 자기관리 앱.">
+
+  <!-- Open Graph (인스타/카톡 공유 시 카드) -->
+  <meta property="og:title" content="Minday — 매일을 바꾸는 자기관리 앱">
+  <meta property="og:description" content="목표 설정 · 루틴 · 뽀모도로 · 동기부여까지 한 번에.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #6B73FF 0%, #9B59FF 100%);
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #6B73FF, #9B59FF);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(107, 115, 255, 0.3);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 28px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      background: #f0f1ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+
+    .btn-ios {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .btn-android {
+      background: #6B73FF;
+      color: #fff;
+    }
+
+    .btn-icon { font-size: 18px; }
+
+    .redirect-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .external-hint {
+      margin-top: 16px;
+      padding: 12px;
+      background: #fff8e1;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #8b6f00;
+      display: none;
+    }
+
+    /* 인스타 인앱 브라우저 감지 시 표시 */
+    .external-hint.show { display: block; }
+
+    @media (max-width: 360px) {
+      .card { padding: 28px 20px; }
+      h1 { font-size: 20px; }
+      .logo { width: 64px; height: 64px; font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">M</div>
+    <h1>Minday</h1>
+    <p class="tagline">매일을 바꾸는 자기관리 앱</p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🎯</div>
+        <span>4단계 목표 설정 (장기 → 중기 → 월간 → 일일)</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⏱️</div>
+        <span>루틴과 뽀모도로로 집중력 강화</span>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤝</div>
+        <span>친구·그룹과 함께 동기부여</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a id="btn-ios" class="btn btn-ios" href="https://apps.apple.com/kr/app/minday/id6767638626">
+        <span class="btn-icon">📱</span>
+        <span>App Store에서 받기</span>
+      </a>
+      <a id="btn-android" class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.sjunx.minday&hl=ko">
+        <span class="btn-icon">🤖</span>
+        <span>Play Store에서 받기</span>
+      </a>
+    </div>
+
+    <p id="redirect-note" class="redirect-note">잠시 후 자동으로 스토어로 이동합니다...</p>
+
+    <div id="external-hint" class="external-hint">
+      💡 스토어로 이동되지 않는다면 우상단 메뉴에서<br>
+      <strong>"외부 브라우저에서 열기"</strong>를 선택해주세요.
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      var ua = navigator.userAgent || navigator.vendor || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      var isAndroid = /Android/.test(ua);
+      var isInstagram = /Instagram/.test(ua);
+      var isKakao = /KAKAOTALK/.test(ua);
+      var isFB = /FBAN|FBAV/.test(ua);
+      var isInApp = isInstagram || isKakao || isFB;
+
+      // 인앱 브라우저면 안내 표시
+      if (isInApp) {
+        document.getElementById('external-hint').classList.add('show');
+      }
+
+      // 자동 리다이렉트 (0.8초 후 — 사용자가 페이지를 인지할 시간 확보)
+      var targetUrl = null;
+      if (isIOS) {
+        targetUrl = document.getElementById('btn-ios').href;
+      } else if (isAndroid) {
+        targetUrl = document.getElementById('btn-android').href;
+      }
+
+      if (targetUrl) {
+        // UTM 파라미터 전달
+        var search = window.location.search;
+        if (search && search.length > 1) {
+          targetUrl += (targetUrl.indexOf('?') > -1 ? '&' : '?') + search.substring(1);
+        }
+
+        setTimeout(function() {
+          window.location.href = targetUrl;
+        }, 800);
+      } else {
+        // PC 등 → 자동 리다이렉트 메시지 숨김
+        var note = document.getElementById('redirect-note');
+        if (note) note.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>

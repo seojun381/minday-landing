@@ -1,0 +1,12 @@
+# Node / Vercel
+node_modules/
+.vercel/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
